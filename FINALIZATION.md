@@ -1,0 +1,4 @@
+# Catalog update
+Use a separate copy of the project. Back up existing D1 privately before migration. Run npm ci, npx wrangler d1 migrations apply jeanyous-db --local, npm run build, npx wrangler pages dev dist. Do not apply remote migrations until local acceptance.
+
+13 product/color entries, 58 WebP photos, PKR 5000, stock 20 each. Existing seeded demo IDs deactivated, other manually added products retained. Sizes S/M/L/XL are provisional, two Terry color labels inferred. Confirm before launch. Exclusive Void is initially empty until admin selects products. Instagram has no link. Hero video unchanged. Other hero backgrounds reuse known Unsplash URLs; remote availability unverified. Primary/secondary selection uses filename ordering, not a visual ranking. Custom ordering remains disabled pending separate integration. Full build not verified because dependencies unavailable offline; TypeScript parser and SQLite migration checks passed. No remote deployment performed.

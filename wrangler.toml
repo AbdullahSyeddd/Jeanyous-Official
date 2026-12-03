@@ -1,0 +1,14 @@
+
+name = "jeanyous-official"
+compatibility_date = "2026-11-22"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jeanyous-db"
+database_id = "5499dccd-d97a-406d-adff-dc2b5d2c0edb"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PRODUCT_IMAGES"
+bucket_name = "jeanyous-images"
