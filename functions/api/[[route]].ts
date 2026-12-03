@@ -55,7 +55,7 @@ const app = new Hono<{ Bindings: Bindings }>().basePath("/api");
 const encoder = new TextEncoder();
 const SESSION_COOKIE = "jeanyous_session";
 const SESSION_DAYS = 7;
-const HASH_ITERATIONS = 310000;
+const HASH_ITERATIONS = 100000;
 
 function randomHex(bytes = 32): string {
   const buffer = crypto.getRandomValues(new Uint8Array(bytes));
