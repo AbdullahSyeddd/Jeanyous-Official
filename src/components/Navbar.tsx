@@ -279,11 +279,15 @@ export default function Navbar() {
             aria-label="Jeanyous Official homepage"
             className="shrink-0 font-editorial text-[25px] font-semibold tracking-[-0.065em] text-ivory sm:text-[32px]"
           >
-            <img
-  src="/banners/IMG_5003.PNG"
-  alt="Jeanyous By Void"
-  className="h-10 w-auto object-contain invert mix-blend-screen sm:h-14"
-/>
+            <div className="inline-flex flex-col items-end select-none">
+  <span className="font-editorial text-3xl font-bold leading-none tracking-tight text-ivory sm:text-4xl">
+    Jeanyous
+  </span>
+
+  <span className="mt-1 text-[9px] font-medium leading-none tracking-[0.2em] text-ivory/80">
+    By Void
+  </span>
+</div>
           </Link>
 
           {/* Right: account and bag */}
@@ -435,11 +439,15 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className="font-editorial text-2xl tracking-[-0.06em]"
                 >
-                  <img
-  src="/banners/IMG_5003.PNG"
-  alt="Jeanyous By Void"
-  className="h-12 w-auto object-contain invert mix-blend-screen"
-/>
+                  <div className="inline-flex flex-col items-end select-none">
+  <span className="font-editorial text-3xl font-bold leading-none tracking-tight text-ivory sm:text-4xl">
+    Jeanyous
+  </span>
+
+  <span className="mt-1 text-[9px] font-medium leading-none tracking-[0.2em] text-ivory/80">
+    By Void
+  </span>
+</div>
                 </Link>
 
                 <button

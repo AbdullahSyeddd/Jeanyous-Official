@@ -143,11 +143,11 @@ function ProductContent({ product }: { product: Product }) {
 
       <main className="mx-auto grid max-w-[1440px] gap-10 px-5 pb-20 pt-10 md:px-12 lg:grid-cols-2 lg:gap-16 lg:px-20 lg:pb-28">
         <div className="min-w-0">
-          <div className="relative overflow-hidden bg-[#E8DFD4]">
+          <div className="relative overflow-hidden bg-[#f5f5f5]">
             <img
               src={images[imageIndex]}
               alt={`${product.name}, view ${imageIndex + 1}`}
-              className="aspect-[4/5] w-full object-cover"
+              className="block h-auto w-full object-contain"
             />
 
             {product.isNew && (

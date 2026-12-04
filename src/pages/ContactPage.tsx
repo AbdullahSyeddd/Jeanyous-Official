@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import {
   ChevronDown,
   Clock3,
@@ -10,40 +9,89 @@ import {
 import { Link } from "react-router";
 import PageTransition from "../components/PageTransition";
 
+const WHATSAPP_NUMBER = "923215899633";
+
 const faqs = [
   {
     question: "Do you deliver across Pakistan?",
     answer:
-      "Pakistan-wide delivery is planned. Available delivery areas and charges will be confirmed before checkout goes live.",
+      "Yes, we deliver across Pakistan. Delivery charges are calculated at checkout based on your location.",
   },
   {
     question: "Can I customize my T-shirt?",
     answer:
-      "Yes. Our customization studio currently lets you preview preset designs, colors and sizes. Ordering will be enabled after checkout integration.",
+      "Our customization studio allows you to preview designs, colors and sizes. Contact us on WhatsApp for custom order inquiries.",
   },
   {
-    question: "What payment methods will be available?",
+    question: "What payment methods are available?",
     answer:
-      "Cash on Delivery is the planned payment method for launch. Final availability will be confirmed before orders open.",
+      "We currently offer Cash on Delivery (COD). You can pay when your order arrives.",
   },
   {
     question: "How can I track my order?",
     answer:
-      "Order tracking and status updates are planned for the full store launch. They are not active in the current preview.",
+      "Registered customers can check their order status through their account. Guest customers can contact us on WhatsApp with their order reference.",
   },
   {
     question: "Can I exchange or return an item?",
     answer:
-      "Our exchange and return policy is being finalized. Please check the published policy before placing an order.",
+      "Please contact our customer support team for assistance with exchanges and returns.",
   },
 ];
 
+const fieldClass =
+  "w-full border border-burgundy/20 bg-ivory px-4 py-3.5 text-sm text-noir outline-none transition-colors focus:border-burgundy focus:ring-1 focus:ring-burgundy/20";
+
 export default function ContactPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [formError, setFormError] = useState("");
+
+  function handleContactSubmit(
+    event: FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault();
+    setFormError("");
+
+    const formData = new FormData(event.currentTarget);
+
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const subject = String(formData.get("subject") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+
+    if (!name || !email || !subject || !message) {
+      setFormError("Please complete all fields.");
+      return;
+    }
+
+    const whatsappMessage = [
+      "*New Jeanyous Customer Inquiry*",
+      "",
+      `*Name:* ${name}`,
+      `*Email:* ${email}`,
+      `*Subject:* ${subject}`,
+      "",
+      "*Message:*",
+      message,
+    ].join("\n");
+
+    const whatsappUrl =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    window.location.assign(whatsappUrl);
+  }
 
   return (
     <PageTransition>
-      <section className="relative overflow-hidden bg-burgundy px-5 py-24 text-ivory md:px-12 md:py-32" style={{ backgroundImage: "linear-gradient(90deg, rgba(21,21,21,.90), rgba(21,21,21,.62)), url(https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1800&q=80)", backgroundSize: "cover", backgroundPosition: "center" }}>
+      <section
+        className="relative overflow-hidden bg-burgundy px-5 py-24 text-ivory md:px-12 md:py-32"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(21,21,21,.90), rgba(21,21,21,.62)), url(https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1800&q=80)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <div className="pointer-events-none absolute -right-8 top-0 select-none text-[clamp(12rem,30vw,30rem)] font-black leading-none text-white/[0.04]">
           ?
         </div>
@@ -54,12 +102,13 @@ export default function ContactPage() {
           </p>
 
           <h1 className="text-[clamp(4rem,10vw,9rem)] font-extrabold leading-none tracking-[-0.075em]">
-            LET'S TALK<span className="text-[#E7B8A8]">.</span>
+            LET'S TALK
+            <span className="text-[#E7B8A8]">.</span>
           </h1>
 
           <p className="mt-8 max-w-lg text-base leading-8 text-ivory/75">
-            Have a question about sizing, products or
-            customization? Find useful information below.
+            Have a question about your order, sizing,
+            products or customization? We're here to help.
           </p>
         </div>
       </section>
@@ -77,34 +126,50 @@ export default function ContactPage() {
           </h2>
 
           <p className="mt-6 max-w-md text-sm leading-7 text-neutral-600">
-            Our customer support channels are being prepared.
-            Verified contact details will be published
-            before the official store launch.
+            Whether you need help choosing the right size,
+            checking your order or exploring our collection,
+            our customer support team is here to assist you.
           </p>
 
           <div className="mt-12 space-y-8">
-            <div className="flex gap-5 border-b border-burgundy/10 pb-7">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-burgundy/10 text-burgundy">
-                <Mail size={22} />
-              </div>
-
-              <div>
-                <h3 className="font-bold">Email Support</h3>
-                <p className="mt-2 text-sm text-neutral-600">
-                  Official email awaiting confirmation
-                </p>
-              </div>
-            </div>
-
             <div className="flex gap-5 border-b border-burgundy/10 pb-7">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-burgundy/10 text-burgundy">
                 <MessageCircle size={22} />
               </div>
 
               <div>
-                <h3 className="font-bold">WhatsApp Support</h3>
+                <h3 className="font-bold">
+                  WhatsApp Support
+                </h3>
+
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-sm text-neutral-600 transition-colors hover:text-burgundy"
+                >
+                  +92 321 5899633
+                </a>
+
+                <p className="mt-2 text-xs text-neutral-500">
+                  Chat directly with our team.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-5 border-b border-burgundy/10 pb-7">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-burgundy/10 text-burgundy">
+                <Mail size={22} />
+              </div>
+
+              <div>
+                <h3 className="font-bold">
+                  General Inquiries
+                </h3>
+
                 <p className="mt-2 text-sm text-neutral-600">
-                  <a href="https://wa.me/923215899633" target="_blank" rel="noopener noreferrer">03215899633</a>
+                  Use our contact form for product,
+                  order and customization inquiries.
                 </p>
               </div>
             </div>
@@ -115,18 +180,33 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <h3 className="font-bold">Support Hours</h3>
+                <h3 className="font-bold">
+                  Customer Care
+                </h3>
+
                 <p className="mt-2 text-sm text-neutral-600">
-                  Schedule to be announced
+                  Leave us a message and our team
+                  will get back to you as soon as possible.
                 </p>
               </div>
             </div>
           </div>
+
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-9 inline-flex items-center gap-3 border border-burgundy px-6 py-4 text-xs font-bold uppercase tracking-widest text-burgundy transition-colors hover:bg-burgundy hover:text-white"
+          >
+            <MessageCircle size={18} />
+            Chat on WhatsApp
+            <ArrowUpRight size={17} />
+          </a>
         </div>
 
         <div className="border border-burgundy/10 bg-[#F7F1E8] p-6 sm:p-10">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-burgundy">
-            Contact form preview
+            Get in touch
           </p>
 
           <h2 className="text-3xl font-extrabold tracking-tight">
@@ -134,14 +214,13 @@ export default function ContactPage() {
           </h2>
 
           <p className="mt-4 text-sm leading-7 text-neutral-600">
-            This form is a design preview. Messages cannot
-            be submitted until secure backend processing
-            and email delivery are configured.
+            Complete the form below to connect with
+            our customer support team directly on WhatsApp.
           </p>
 
           <form
             className="mt-9 space-y-6"
-            onSubmit={(event) => event.preventDefault()}
+            onSubmit={handleContactSubmit}
           >
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
@@ -158,8 +237,9 @@ export default function ContactPage() {
                   type="text"
                   autoComplete="name"
                   placeholder="Your full name"
-                  disabled
-                  className="w-full border border-burgundy/20 bg-ivory px-4 py-3.5 text-sm disabled:opacity-60"
+                  maxLength={100}
+                  required
+                  className={fieldClass}
                 />
               </div>
 
@@ -177,8 +257,9 @@ export default function ContactPage() {
                   type="email"
                   autoComplete="email"
                   placeholder="you@example.com"
-                  disabled
-                  className="w-full border border-burgundy/20 bg-ivory px-4 py-3.5 text-sm disabled:opacity-60"
+                  maxLength={150}
+                  required
+                  className={fieldClass}
                 />
               </div>
             </div>
@@ -194,20 +275,41 @@ export default function ContactPage() {
               <select
                 id="contact-subject"
                 name="subject"
-                disabled
                 defaultValue=""
-                className="w-full border border-burgundy/20 bg-ivory px-4 py-3.5 text-sm disabled:opacity-60"
+                required
+                className={`${fieldClass} cursor-pointer`}
               >
                 <option value="" disabled>
                   Select a topic
                 </option>
-                <option value="product">Product Inquiry</option>
-                <option value="size">Size & Fit</option>
-                <option value="customization">
+
+                <option value="Product Inquiry">
+                  Product Inquiry
+                </option>
+
+                <option value="Size & Fit">
+                  Size & Fit
+                </option>
+
+                <option value="Customization">
                   Customization
                 </option>
-                <option value="order">Order Support</option>
-                <option value="other">Other</option>
+
+                <option value="Order Support">
+                  Order Support
+                </option>
+
+                <option value="Delivery Inquiry">
+                  Delivery Inquiry
+                </option>
+
+                <option value="Exchange & Return">
+                  Exchange & Return
+                </option>
+
+                <option value="Other">
+                  Other
+                </option>
               </select>
             </div>
 
@@ -223,20 +325,38 @@ export default function ContactPage() {
                 id="contact-message"
                 name="message"
                 rows={6}
-                disabled
+                maxLength={1000}
                 placeholder="Tell us how we can help..."
-                className="w-full resize-y border border-burgundy/20 bg-ivory px-4 py-3.5 text-sm disabled:opacity-60"
+                required
+                className={`${fieldClass} resize-y`}
               />
             </div>
 
+            {formError && (
+              <p
+                role="alert"
+                className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              >
+                {formError}
+              </p>
+            )}
+
             <button
               type="submit"
-              disabled
-              className="flex w-full items-center justify-between bg-burgundy px-6 py-4 text-xs font-bold uppercase tracking-widest text-white opacity-60"
+              className="flex w-full cursor-pointer items-center justify-between bg-burgundy px-6 py-4 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-[#8b1830]"
             >
-              Submission Coming Soon
+              <span className="flex items-center gap-3">
+                <MessageCircle size={18} />
+                Send via WhatsApp
+              </span>
+
               <ArrowUpRight size={18} />
             </button>
+
+            <p className="text-xs leading-6 text-neutral-500">
+              Your message will open in WhatsApp.
+              Review it and press Send to contact our team.
+            </p>
           </form>
         </div>
       </section>
@@ -255,8 +375,8 @@ export default function ContactPage() {
             </h2>
 
             <p className="mt-6 max-w-sm text-sm leading-7 text-neutral-600">
-              Here's what you need to know about our
-              upcoming shopping experience.
+              Everything you need to know about
+              shopping with Jeanyous Official.
             </p>
           </div>
 
@@ -277,7 +397,7 @@ export default function ContactPage() {
                       onClick={() =>
                         setOpenFaq(isOpen ? null : index)
                       }
-                      className="flex w-full items-center justify-between gap-5 py-6 text-left text-base font-bold sm:text-lg"
+                      className="flex w-full cursor-pointer items-center justify-between gap-5 py-6 text-left text-base font-bold sm:text-lg"
                     >
                       {faq.question}
 
@@ -316,7 +436,7 @@ export default function ContactPage() {
 
         <Link
           to="/collections"
-          className="mt-8 inline-flex items-center gap-3 bg-burgundy px-7 py-4 text-xs font-bold uppercase tracking-widest text-white"
+          className="mt-8 inline-flex items-center gap-3 bg-burgundy px-7 py-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-noir"
         >
           Browse Collections
           <ArrowUpRight size={18} />

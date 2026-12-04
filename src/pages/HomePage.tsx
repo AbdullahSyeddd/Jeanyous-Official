@@ -5,7 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   PenLine,
-  Sparkles,
+  
 } from "lucide-react";
 
 import Hero from "../components/Hero";
@@ -226,23 +226,26 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1440px] px-5 py-24 md:px-12 md:py-32 lg:px-20">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <motion.div
-            {...reveal}
-            className="relative flex aspect-[5/4] items-center justify-center overflow-hidden bg-[#ded4c9]"
-          >
-            <div className="absolute left-8 top-8 text-[10px] font-bold uppercase tracking-[0.25em] text-burgundy">
-              Jeanyous / Custom Studio
-            </div>
+  {...reveal}
+  className="group relative aspect-[5/4] overflow-hidden bg-noir"
+>
+  <img
+    src="/banners/IMG_7959.PNG"
+    alt="Jeanyous Custom Studio fashion collection"
+    loading="lazy"
+    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+  />
 
-            <div className="flex aspect-[3/4] w-[48%] items-center justify-center bg-burgundy shadow-2xl">
-              <span className="font-editorial text-8xl italic text-ivory md:text-9xl">
-                J.
-              </span>
-            </div>
+  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
 
-            <span className="absolute bottom-7 right-8 font-editorial text-2xl italic text-burgundy">
-              Made for you.
-            </span>
-          </motion.div>
+  <div className="absolute left-6 top-6 text-[10px] font-bold uppercase tracking-[0.25em] text-white md:left-8 md:top-8">
+    Jeanyous / Custom Studio
+  </div>
+
+  <span className="absolute bottom-7 right-8 font-editorial text-3xl italic text-white">
+    Made for you.
+  </span>
+</motion.div>
 
           <motion.div {...reveal}>
             <div className="mb-5 flex items-center gap-2 text-burgundy">
@@ -279,20 +282,32 @@ export default function HomePage() {
           {...reveal}
           className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-20 md:grid-cols-2 md:px-12 md:py-28 lg:px-20"
         >
-          <div className="flex min-h-[280px] items-center justify-center bg-noir px-8 text-center text-ivory md:min-h-[360px]">
-            <div>
-              <Sparkles
-                size={25}
-                className="mx-auto mb-6 text-[#c8b9ac]"
-              />
-              <p className="font-editorial text-5xl tracking-[-0.06em] md:text-7xl">
-                JEANYOUS.
-              </p>
-              <p className="mt-4 text-[10px] uppercase tracking-[0.35em] text-ivory/65">
-                Wear Your Own Story
-              </p>
-            </div>
-          </div>
+          <div className="group relative aspect-[16/10] overflow-hidden bg-noir">
+  <img
+    src="/banners/IMG_7958.PNG"
+    alt="Jeanyous Official fashion campaign"
+    loading="lazy"
+    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+  />
+
+  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+
+  <div className="absolute bottom-7 left-7 md:bottom-10 md:left-10">
+    <div className="inline-flex flex-col items-end">
+  <span className="font-editorial text-4xl font-bold leading-none tracking-tight text-white md:text-5xl">
+    Jeanyous
+  </span>
+
+  <span className="mt-1 text-[10px] tracking-[0.2em] text-white/90">
+    By Void
+  </span>
+</div>
+
+    <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.3em] text-white/90">
+      Wear Your Own Story
+    </p>
+  </div>
+</div>
 
           <div>
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-burgundy">

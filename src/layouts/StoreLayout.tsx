@@ -125,11 +125,15 @@ export default function StoreLayout() {
               aria-label="Jeanyous Official homepage"
               className="inline-block"
             >
-              <img
-                src="/banners/IMG_5003.PNG"
-                alt="Jeanyous By Void"
-                className="h-20 w-auto max-w-full object-contain invert mix-blend-screen md:h-24"
-              />
+              <div className="inline-flex flex-col items-end select-none">
+  <span className="font-editorial text-5xl font-bold leading-none tracking-tight text-ivory md:text-6xl">
+    Jeanyous
+  </span>
+
+  <span className="mt-2 text-xs font-medium leading-none tracking-[0.25em] text-ivory/80">
+    By Void
+  </span>
+</div>
             </Link>
 
             <p className="mt-6 max-w-xs text-sm leading-7 text-ivory/65">

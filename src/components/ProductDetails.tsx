@@ -166,7 +166,7 @@ export default function ProductDetails({
               <img
                 src={images[imageIndex]}
                 alt={`${product.name} - image ${imageIndex + 1}`}
-                className="aspect-[4/4] w-full object-cover sm:aspect-[4/5] lg:aspect-[3/4]"
+                className="block h-auto w-full object-contain"
               />
             )}
 
