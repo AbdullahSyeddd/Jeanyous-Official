@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
 import { Link } from "react-router";
 import CustomizationStudio from "../components/CustomizationStudio";
+import BespokeRequest from "../components/BespokeRequest";
 
 export default function CustomizePage() {
   const reduceMotion = useReducedMotion();
@@ -81,7 +82,11 @@ export default function CustomizePage() {
         </div>
       </section>
 
-      <CustomizationStudio />
+      <BespokeRequest />
+
+      <div className="border-t border-noir/10">
+        <CustomizationStudio />
+      </div>
     </main>
   );
 }

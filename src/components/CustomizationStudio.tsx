@@ -385,7 +385,7 @@ export default function CustomizationStudio() {
 
   return (
     <section
-      id="customize"
+      id="signature-studio"
       aria-labelledby="studio-heading"
       className="scroll-mt-24 bg-ivory py-16 md:py-24"
     >

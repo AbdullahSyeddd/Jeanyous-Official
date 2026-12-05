@@ -9,7 +9,7 @@ export default function CollectionsPage() {
 
   return (
     <main className="bg-ivory text-noir">
-      <section className="relative isolate overflow-hidden bg-noir text-ivory" style={{ backgroundImage: "linear-gradient(90deg, rgba(21,21,21,.90), rgba(21,21,21,.62)), url(https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=80)", backgroundSize: "cover", backgroundPosition: "center" }}>
+      <section className="relative isolate overflow-hidden bg-noir text-ivory" style={{ backgroundImage: "linear-gradient(90deg, rgba(21,21,21,.65), rgba(21,21,21,.30)), url('/banners/collection-hero.jpeg')", backgroundSize: "cover", backgroundPosition: "center" }}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-28 top-0 h-96 w-96 rounded-full bg-burgundy/20 blur-[110px]"

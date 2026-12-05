@@ -1,15 +1,63 @@
 import { useState, type FormEvent } from "react";
 import {
+  ArrowUpRight,
   ChevronDown,
   Clock3,
   Mail,
   MessageCircle,
-  ArrowUpRight,
+  User,
+  PenLine,
+  ShoppingBag,
+  Sparkles,
+  ShieldCheck,
+  Send,
 } from "lucide-react";
 import { Link } from "react-router";
 import PageTransition from "../components/PageTransition";
 
 const WHATSAPP_NUMBER = "923215899633";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+const INSTAGRAM_URL = "https://www.instagram.com/jeanyousofficials/";
+
+function InstagramIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle
+        cx="17.5"
+        cy="6.5"
+        r="0.8"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
+
+function WhatsAppIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12.04 2a9.94 9.94 0 0 0-8.61 14.92L2 22l5.22-1.37A9.98 9.98 0 1 0 12.04 2Zm0 18.17a8.16 8.16 0 0 1-4.16-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.17 8.17 0 1 1 6.93 3.84Zm4.48-6.12c-.24-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.02-.38.1-.5.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.16 1.73 2.65 4.2 3.71.59.25 1.05.4 1.4.51.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.23-.16-.47-.28Z" />
+    </svg>
+  );
+}
 
 const faqs = [
   {
@@ -18,9 +66,9 @@ const faqs = [
       "Yes, we deliver across Pakistan. Delivery charges are calculated at checkout based on your location.",
   },
   {
-    question: "Can I customize my T-shirt?",
+    question: "Can I request a custom design?",
     answer:
-      "Our customization studio allows you to preview designs, colors and sizes. Contact us on WhatsApp for custom order inquiries.",
+      "Absolutely. Visit our Custom Studio and share your design inspiration with our team through WhatsApp or Instagram to discuss your requirements.",
   },
   {
     question: "What payment methods are available?",
@@ -40,15 +88,16 @@ const faqs = [
 ];
 
 const fieldClass =
-  "w-full border border-burgundy/20 bg-ivory px-4 py-3.5 text-sm text-noir outline-none transition-colors focus:border-burgundy focus:ring-1 focus:ring-burgundy/20";
+  "w-full rounded-sm border border-burgundy/15 bg-ivory py-4 pl-12 pr-4 text-sm text-noir outline-none transition-all duration-300 placeholder:text-neutral-400 focus:border-burgundy focus:ring-2 focus:ring-burgundy/10";
+
+const labelClass =
+  "mb-3 block text-[11px] font-bold uppercase tracking-[0.15em] text-noir";
 
 export default function ContactPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formError, setFormError] = useState("");
 
-  function handleContactSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
+  function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormError("");
 
@@ -76,13 +125,16 @@ export default function ContactPage() {
     ].join("\n");
 
     const whatsappUrl =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+      `${WHATSAPP_URL}?text=${encodeURIComponent(whatsappMessage)}`;
 
     window.location.assign(whatsappUrl);
   }
 
   return (
     <PageTransition>
+
+      {/* HERO SECTION - PRESERVED */}
+
       <section
         className="relative overflow-hidden bg-burgundy px-5 py-24 text-ivory md:px-12 md:py-32"
         style={{
@@ -101,8 +153,8 @@ export default function ContactPage() {
             Jeanyous / Customer Care
           </p>
 
-          <h1 className="text-[clamp(4rem,10vw,9rem)] font-extrabold leading-none tracking-[-0.075em]">
-            LET'S TALK
+          <h1 className="text-[clamp(3rem,9vw,9rem)] font-extrabold leading-[1.1] tracking-[-0.025em]">
+            LET’S TALK
             <span className="text-[#E7B8A8]">.</span>
           </h1>
 
@@ -113,223 +165,342 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1440px] gap-14 px-5 py-24 md:px-12 md:py-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-20">
-        <div>
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-burgundy">
-            Reach out
-          </p>
+      {/* CONTACT SECTION */}
 
-          <h2 className="text-4xl font-extrabold leading-tight tracking-[-0.06em] md:text-6xl">
-            WE'RE HERE
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 md:px-12 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-20">
+
+        <div>
+          <div className="mb-6 flex items-center gap-3 text-burgundy">
+            <span className="h-px w-8 bg-burgundy" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.3em]">
+              Here for you
+            </span>
+          </div>
+
+          <h2 className="font-editorial text-5xl leading-[1.05] tracking-tight md:text-7xl">
+            Let's Start a
             <br />
-            TO HELP.
+            <span className="italic text-burgundy">
+              Conversation.
+            </span>
           </h2>
 
-          <p className="mt-6 max-w-md text-sm leading-7 text-neutral-600">
-            Whether you need help choosing the right size,
-            checking your order or exploring our collection,
-            our customer support team is here to assist you.
+          <p className="mt-6 max-w-md text-sm leading-8 text-neutral-600">
+            From finding the perfect fit to creating something
+            uniquely yours, we're here to make your Jeanyous
+            experience personal.
           </p>
 
-          <div className="mt-12 space-y-8">
-            <div className="flex gap-5 border-b border-burgundy/10 pb-7">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-burgundy/10 text-burgundy">
-                <MessageCircle size={22} />
+          <div className="mt-10 space-y-4">
+
+            {/* WHATSAPP CARD */}
+
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 rounded-sm border border-burgundy/10 bg-[#F8F4ED] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy/30 hover:shadow-lg sm:gap-5 sm:p-6"
+            >
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#E4EFE5] text-[#267D45] transition-all duration-300 group-hover:bg-[#267D45] group-hover:text-white">
+                <WhatsAppIcon size={27} />
               </div>
 
-              <div>
-                <h3 className="font-bold">
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-bold">
                   WhatsApp Support
                 </h3>
 
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-block text-sm text-neutral-600 transition-colors hover:text-burgundy"
-                >
+                <p className="mt-1 text-sm text-neutral-600">
                   +92 321 5899633
-                </a>
+                </p>
 
-                <p className="mt-2 text-xs text-neutral-500">
-                  Chat directly with our team.
+                <p className="mt-2 text-xs leading-5 text-neutral-500">
+                  Connect directly with our team.
                 </p>
               </div>
-            </div>
 
-            <div className="flex gap-5 border-b border-burgundy/10 pb-7">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-burgundy/10 text-burgundy">
-                <Mail size={22} />
+              <ArrowUpRight
+                size={20}
+                className="shrink-0 text-burgundy transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+              />
+            </a>
+
+            {/* INSTAGRAM CARD */}
+
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 rounded-sm border border-burgundy/10 bg-[#F8F4ED] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy/30 hover:shadow-lg sm:gap-5 sm:p-6"
+            >
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#F1E0E6] text-[#A52E63] transition-all duration-300 group-hover:bg-[#A52E63] group-hover:text-white">
+                <InstagramIcon size={26} />
               </div>
 
-              <div>
-                <h3 className="font-bold">
-                  General Inquiries
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-bold">
+                  Instagram
                 </h3>
 
-                <p className="mt-2 text-sm text-neutral-600">
-                  Use our contact form for product,
-                  order and customization inquiries.
+                <p className="mt-1 break-all text-sm text-neutral-600">
+                  @jeanyousofficials
+                </p>
+
+                <p className="mt-2 text-xs leading-5 text-neutral-500">
+                  Discover our latest drops and send us a DM.
                 </p>
               </div>
-            </div>
 
-            <div className="flex gap-5 border-b border-burgundy/10 pb-7">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-burgundy/10 text-burgundy">
-                <Clock3 size={22} />
+              <ArrowUpRight
+                size={20}
+                className="shrink-0 text-burgundy transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+              />
+            </a>
+
+            {/* CUSTOM STUDIO CARD */}
+
+            <Link
+              to="/customize"
+              className="group flex items-center gap-4 rounded-sm border border-burgundy/10 bg-[#F8F4ED] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-burgundy/30 hover:shadow-lg sm:gap-5 sm:p-6"
+            >
+              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-burgundy/10 text-burgundy transition-all duration-300 group-hover:bg-burgundy group-hover:text-white">
+                <PenLine size={24} />
+
+                <Sparkles
+                  size={13}
+                  className="absolute right-2 top-2"
+                />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-bold">
+                  Custom Design Requests
+                </h3>
+
+                <p className="mt-1 text-sm text-neutral-600">
+                  Your inspiration. Your style.
+                </p>
+
+                <p className="mt-2 text-xs leading-5 text-neutral-500">
+                  Share your ideas through our Custom Studio.
+                </p>
+              </div>
+
+              <ArrowUpRight
+                size={20}
+                className="shrink-0 text-burgundy transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+              />
+            </Link>
+
+            {/* CUSTOMER CARE CARD */}
+
+            <div className="flex items-center gap-4 rounded-sm border border-burgundy/10 bg-[#F8F4ED] p-5 sm:gap-5 sm:p-6">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#E9E3D8] text-burgundy">
+                <Clock3 size={25} />
               </div>
 
               <div>
-                <h3 className="font-bold">
+                <h3 className="text-base font-bold">
                   Customer Care
                 </h3>
 
-                <p className="mt-2 text-sm text-neutral-600">
-                  Leave us a message and our team
-                  will get back to you as soon as possible.
+                <p className="mt-2 text-xs leading-6 text-neutral-600">
+                  Leave us a message and our team will get
+                  back to you as soon as possible.
                 </p>
               </div>
             </div>
           </div>
 
-          <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-9 inline-flex items-center gap-3 border border-burgundy px-6 py-4 text-xs font-bold uppercase tracking-widest text-burgundy transition-colors hover:bg-burgundy hover:text-white"
-          >
-            <MessageCircle size={18} />
-            Chat on WhatsApp
-            <ArrowUpRight size={17} />
-          </a>
+          <div className="mt-8 flex items-center gap-3 text-neutral-500">
+            <ShieldCheck
+              size={21}
+              className="shrink-0 text-burgundy"
+            />
+
+            <p className="text-xs leading-6">
+              Always contact us through our official channels.
+            </p>
+          </div>
         </div>
 
-        <div className="border border-burgundy/10 bg-[#F7F1E8] p-6 sm:p-10">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-burgundy">
-            Get in touch
-          </p>
+        {/* CONTACT FORM */}
 
-          <h2 className="text-3xl font-extrabold tracking-tight">
-            SEND A MESSAGE.
-          </h2>
+        <div className="self-start overflow-hidden rounded-sm border border-burgundy/10 bg-[#FAF6EF] shadow-[0_15px_60px_rgba(40,20,15,0.05)]">
 
-          <p className="mt-4 text-sm leading-7 text-neutral-600">
-            Complete the form below to connect with
-            our customer support team directly on WhatsApp.
-          </p>
+          <div className="relative overflow-hidden bg-noir px-6 py-8 text-ivory sm:px-10 sm:py-10">
+
+            <MessageCircle
+              size={150}
+              strokeWidth={0.7}
+              className="pointer-events-none absolute -bottom-12 -right-5 rotate-[-15deg] text-white/[0.06]"
+            />
+
+            <div className="relative">
+              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5">
+                <Send size={20} />
+              </div>
+
+              <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#D9A3AE]">
+                Personal Assistance
+              </p>
+
+              <h2 className="font-editorial text-4xl leading-tight sm:text-5xl">
+                Send us a message.
+              </h2>
+
+              <p className="mt-4 max-w-sm text-sm leading-7 text-ivory/60">
+                Tell us what you need. We'd love to hear from you.
+              </p>
+            </div>
+          </div>
 
           <form
-            className="mt-9 space-y-6"
+            className="space-y-7 p-6 sm:p-10"
             onSubmit={handleContactSubmit}
           >
             <div className="grid gap-6 sm:grid-cols-2">
+
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-2 block text-xs font-bold uppercase tracking-wider"
+                  className={labelClass}
                 >
                   Full Name
                 </label>
 
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Your full name"
-                  maxLength={100}
-                  required
-                  className={fieldClass}
-                />
+                <div className="relative">
+                  <User
+                    size={18}
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-burgundy/60"
+                  />
+
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Your full name"
+                    maxLength={100}
+                    required
+                    className={fieldClass}
+                  />
+                </div>
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-2 block text-xs font-bold uppercase tracking-wider"
+                  className={labelClass}
                 >
                   Email Address
                 </label>
 
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  maxLength={150}
-                  required
-                  className={fieldClass}
-                />
+                <div className="relative">
+                  <Mail
+                    size={18}
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-burgundy/60"
+                  />
+
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    maxLength={150}
+                    required
+                    className={fieldClass}
+                  />
+                </div>
               </div>
             </div>
 
             <div>
               <label
                 htmlFor="contact-subject"
-                className="mb-2 block text-xs font-bold uppercase tracking-wider"
+                className={labelClass}
               >
-                Subject
+                How can we help?
               </label>
 
-              <select
-                id="contact-subject"
-                name="subject"
-                defaultValue=""
-                required
-                className={`${fieldClass} cursor-pointer`}
-              >
-                <option value="" disabled>
-                  Select a topic
-                </option>
+              <div className="relative">
+                <ShoppingBag
+                  size={18}
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-burgundy/60"
+                />
 
-                <option value="Product Inquiry">
-                  Product Inquiry
-                </option>
+                <select
+                  id="contact-subject"
+                  name="subject"
+                  defaultValue=""
+                  required
+                  className={`${fieldClass} cursor-pointer appearance-none pr-12`}
+                >
+                  <option value="" disabled>
+                    Select an inquiry type
+                  </option>
 
-                <option value="Size & Fit">
-                  Size & Fit
-                </option>
+                  <option value="Product Inquiry">
+                    Product Inquiry
+                  </option>
 
-                <option value="Customization">
-                  Customization
-                </option>
+                  <option value="Size & Fit">
+                    Size & Fit
+                  </option>
 
-                <option value="Order Support">
-                  Order Support
-                </option>
+                  <option value="Customization">
+                    Custom Design Request
+                  </option>
 
-                <option value="Delivery Inquiry">
-                  Delivery Inquiry
-                </option>
+                  <option value="Order Support">
+                    Order Support
+                  </option>
 
-                <option value="Exchange & Return">
-                  Exchange & Return
-                </option>
+                  <option value="Delivery Inquiry">
+                    Delivery Inquiry
+                  </option>
 
-                <option value="Other">
-                  Other
-                </option>
-              </select>
+                  <option value="Exchange & Return">
+                    Exchange & Return
+                  </option>
+
+                  <option value="Other">
+                    Other
+                  </option>
+                </select>
+
+                <ChevronDown
+                  size={17}
+                  className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-burgundy"
+                />
+              </div>
             </div>
 
             <div>
               <label
                 htmlFor="contact-message"
-                className="mb-2 block text-xs font-bold uppercase tracking-wider"
+                className={labelClass}
               >
                 Your Message
               </label>
 
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={6}
-                maxLength={1000}
-                placeholder="Tell us how we can help..."
-                required
-                className={`${fieldClass} resize-y`}
-              />
+              <div className="relative">
+                <PenLine
+                  size={18}
+                  className="pointer-events-none absolute left-4 top-[18px] text-burgundy/60"
+                />
+
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={6}
+                  maxLength={1000}
+                  placeholder="Tell us a little more about what you need..."
+                  required
+                  className={`${fieldClass} min-h-[160px] resize-y`}
+                />
+              </div>
             </div>
 
             {formError && (
@@ -343,51 +514,105 @@ export default function ContactPage() {
 
             <button
               type="submit"
-              className="flex w-full cursor-pointer items-center justify-between bg-burgundy px-6 py-4 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-[#8b1830]"
+              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm bg-burgundy px-5 py-5 text-[11px] font-bold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-[#8b1830] hover:shadow-lg sm:px-6"
             >
               <span className="flex items-center gap-3">
-                <MessageCircle size={18} />
+                <WhatsAppIcon size={22} />
                 Send via WhatsApp
               </span>
 
-              <ArrowUpRight size={18} />
+              <ArrowUpRight
+                size={19}
+                className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+              />
             </button>
 
-            <p className="text-xs leading-6 text-neutral-500">
+            <p className="text-center text-xs leading-6 text-neutral-500">
               Your message will open in WhatsApp.
               Review it and press Send to contact our team.
             </p>
+
+            <div className="flex items-center gap-4">
+              <span className="h-px flex-1 bg-burgundy/10" />
+
+              <span className="text-[10px] uppercase tracking-widest text-neutral-400">
+                Or connect on
+              </span>
+
+              <span className="h-px flex-1 bg-burgundy/10" />
+            </div>
+
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-center gap-3 rounded-sm border border-burgundy/20 px-5 py-4 text-xs font-bold uppercase tracking-widest text-burgundy transition-all duration-300 hover:border-burgundy hover:bg-burgundy/5"
+            >
+              <InstagramIcon size={20} />
+
+              Instagram
+
+              <ArrowUpRight
+                size={16}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
           </form>
         </div>
       </section>
 
-      <section className="bg-[#F5EBDD] px-5 py-24 md:px-12 md:py-28">
+      {/* FAQ SECTION */}
+
+      <section className="bg-[#EAE2D6] px-5 py-20 md:px-12 md:py-28">
+
         <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+
           <div>
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-burgundy">
-              Quick answers
+            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-burgundy/20 text-burgundy">
+              <MessageCircle size={26} />
+            </div>
+
+            <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.3em] text-burgundy">
+              Good to know
             </p>
 
-            <h2 className="text-4xl font-extrabold leading-tight tracking-[-0.06em] md:text-6xl">
-              GOOD
+            <h2 className="font-editorial text-5xl leading-tight md:text-6xl">
+              A Few Good
               <br />
-              QUESTIONS.
+              <span className="italic text-burgundy">
+                Questions.
+              </span>
             </h2>
 
             <p className="mt-6 max-w-sm text-sm leading-7 text-neutral-600">
-              Everything you need to know about
-              shopping with Jeanyous Official.
+              Everything you need to know about shopping
+              with Jeanyous Official.
             </p>
+
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-burgundy hover:underline"
+            >
+              Still have a question?
+              <ArrowUpRight size={17} />
+            </a>
           </div>
 
-          <div className="border-t border-burgundy/20">
+          <div className="space-y-3">
+
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
 
               return (
                 <div
                   key={faq.question}
-                  className="border-b border-burgundy/20"
+                  className={`overflow-hidden rounded-sm border transition-colors duration-300 ${
+                    isOpen
+                      ? "border-burgundy/20 bg-[#FAF6EF]"
+                      : "border-burgundy/10 bg-ivory/50"
+                  }`}
                 >
                   <h3>
                     <button
@@ -397,25 +622,47 @@ export default function ContactPage() {
                       onClick={() =>
                         setOpenFaq(isOpen ? null : index)
                       }
-                      className="flex w-full cursor-pointer items-center justify-between gap-5 py-6 text-left text-base font-bold sm:text-lg"
+                      className="flex w-full cursor-pointer items-center gap-4 px-5 py-5 text-left sm:px-6"
                     >
-                      {faq.question}
+                      <span className="text-xs font-bold tracking-widest text-burgundy/50">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-                      <ChevronDown
-                        size={20}
-                        className={`shrink-0 text-burgundy transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
+                      <span className="flex-1 text-sm font-bold sm:text-base">
+                        {faq.question}
+                      </span>
+
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
+                          isOpen
+                            ? "bg-burgundy text-white"
+                            : "bg-burgundy/5 text-burgundy"
                         }`}
-                      />
+                      >
+                        <ChevronDown
+                          size={17}
+                          className={`transition-transform duration-300 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </span>
                     </button>
                   </h3>
 
                   <div
                     id={`contact-faq-${index}`}
-                    hidden={!isOpen}
-                    className="pb-7 pr-8 text-sm leading-7 text-neutral-600"
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
                   >
-                    {faq.answer}
+                    <div className="overflow-hidden">
+                      <p className="px-5 pb-6 text-sm leading-7 text-neutral-600 sm:pl-14 sm:pr-10">
+                        {faq.answer}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );
@@ -424,23 +671,51 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="px-5 py-24 text-center md:px-12">
-        <h2 className="text-4xl font-extrabold tracking-[-0.06em] md:text-6xl">
-          READY TO EXPLORE?
-        </h2>
+      {/* FINAL CTA */}
 
-        <p className="mx-auto mt-5 max-w-md text-sm leading-7 text-neutral-600">
-          Find your next everyday essential in the
-          Jeanyous collection.
-        </p>
+      <section className="relative overflow-hidden bg-noir px-5 py-20 text-center text-ivory md:px-12 md:py-24">
 
-        <Link
-          to="/collections"
-          className="mt-8 inline-flex items-center gap-3 bg-burgundy px-7 py-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-noir"
-        >
-          Browse Collections
-          <ArrowUpRight size={18} />
-        </Link>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+          <span className="select-none font-editorial text-[clamp(7rem,22vw,24rem)] leading-none text-white/[0.025]">
+            Jeanyous
+          </span>
+        </div>
+
+        <div className="relative mx-auto max-w-3xl">
+
+          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-white/20 text-[#E7B8A8]">
+            <ShoppingBag size={25} />
+          </div>
+
+          <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.35em] text-[#D9A3AE]">
+            Wear your own story
+          </p>
+
+          <h2 className="font-editorial text-5xl leading-tight md:text-7xl">
+            Find Your Next
+            <br />
+            <span className="italic text-[#E7B8A8]">
+              Favorite.
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-md text-sm leading-7 text-ivory/60">
+            Discover everyday essentials and statement
+            pieces made for your individual style.
+          </p>
+
+          <Link
+            to="/collections"
+            className="group mt-9 inline-flex items-center gap-6 bg-ivory px-8 py-5 text-xs font-bold uppercase tracking-widest text-noir transition-all duration-300 hover:bg-[#E7B8A8]"
+          >
+            Explore Collections
+
+            <ArrowUpRight
+              size={18}
+              className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
       </section>
     </PageTransition>
   );

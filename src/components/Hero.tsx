@@ -16,17 +16,23 @@ export default function Hero() {
   const [videoError, setVideoError] = useState(false);
 
   useEffect(() => {
-    const video = videoRef.current;
+  const video = videoRef.current;
 
-    if (!video) return;
+  if (!video) return;
 
-    if (reducedMotion) {
-      video.pause();
-      return;
-    }
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
 
-    void video.play().catch(() => setPlaying(false));
-  }, [reducedMotion]);
+  if (reducedMotion) {
+    video.pause();
+    return;
+  }
+
+  void video.play().catch(() => {
+    setPlaying(false);
+  });
+}, [reducedMotion]);
 
   async function toggleVideo() {
     const video = videoRef.current;
@@ -63,11 +69,12 @@ export default function Hero() {
           <video
             ref={videoRef}
             src="/videos/hero.mp4"
+            poster="/banners/collection-hero.jpeg"
             autoPlay={!reducedMotion}
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onError={() => {

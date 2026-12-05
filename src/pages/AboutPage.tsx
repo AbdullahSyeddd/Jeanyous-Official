@@ -82,10 +82,11 @@ export default function AboutPage() {
       <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-24 md:px-12 md:py-32 lg:grid-cols-2 lg:gap-20 lg:px-20">
         <div className="relative aspect-[4/5] overflow-hidden bg-[#E5D9CC]">
           <img
-            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85"
-            alt="Fashion editorial showing contemporary clothing"
+            src="/banners/about-studio.webp"
+            alt="Behind the scenes at Jeanyous Official fashion photoshoot"
             loading="lazy"
-            className="h-full w-full object-cover"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
           />
 
           <div className="absolute bottom-5 left-5 bg-ivory px-5 py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">

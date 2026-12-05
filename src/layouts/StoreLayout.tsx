@@ -1,11 +1,10 @@
 
-import { useEffect } from "react";
 import {
   Link,
   Outlet,
   ScrollRestoration,
-  useLocation,
 } from "react-router";
+
 import {
   ArrowUpRight,
   Shirt,
@@ -27,28 +26,11 @@ const companyLinks = [
   { label: "Contact", to: "/contact" },
 ];
 
-function ScrollToTop() {
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const frame = requestAnimationFrame(() => {
-        document.getElementById(hash.slice(1))?.scrollIntoView();
-      });
-
-      return () => cancelAnimationFrame(frame);
-    }
-
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname, hash]);
-
-  return null;
-}
 
 export default function StoreLayout() {
   return (
     <div className="min-h-screen bg-ivory">
-      <ScrollToTop />
+      
       <Navbar />
 
       <a
